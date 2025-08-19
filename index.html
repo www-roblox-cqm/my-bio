@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>twikssy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Minecraft';
+      src: url('https://fonts.cdnfonts.com/s/14897/MinecraftRegular.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Minecraft', sans-serif;
+      background: linear-gradient(to bottom, #1a1a3b 0%, #ff5e62 50%, #f6d365 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 3rem;
+      background: radial-gradient(circle, rgba(20, 20, 60, 0.3) 0%, rgba(5, 5, 20, 0.5) 100%);
+      border: 2px solid #f97316;
+      border-radius: 10px;
+      box-shadow: 0 0 25px rgba(249, 115, 22, 0.4), inset 0 0 15px rgba(249, 115, 22, 0.2);
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+      z-index: 1;
+      animation: pulse 6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 25px rgba(249, 115, 22, 0.4), inset 0 0 15px rgba(249, 115, 22, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(249, 115, 22, 0.6), inset 0 0 20px rgba(249, 115, 22, 0.3); }
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid #f97316;
+      margin-bottom: 1.5rem;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.15);
+    }
+
+    h1 {
+      font-family: 'Minecraft', sans-serif;
+      font-size: 3.5rem;
+      margin: 0;
+      color: #ffedd5;
+      -webkit-text-stroke: 1px #ffffff;
+      text-shadow: 0 0 15px #f97316, 0 0 30px #f97316, 0 0 45px #f97316;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      animation: glow 2s infinite ease-in-out;
+      background: rgba(5, 5, 20, 0.7);
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 15px #f97316, 0 0 30px #f97316, 0 0 45px #f97316; }
+      50% { text-shadow: 0 0 25px #f97316, 0 0 40px #f97316, 0 0 60px #f97316; }
+    }
+
+    p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.1rem;
+      margin: 0.7rem 0;
+      color: #00ffcc;
+      letter-spacing: 1.5px;
+    }
+
+    .discord-button {
+      font-family: 'Minecraft', sans-serif;
+      font-size: 1.3rem;
+      color: #00ffcc;
+      background: rgba(5, 5, 20, 0.7);
+      border: 2px solid #f97316;
+      border-radius: 5px;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      text-shadow: 0 0 10px #00ffcc;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .discord-button:hover {
+      transform: translateY(-3px);
+      background: rgba(5, 5, 20, 0.9);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .geometric-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+    }
+
+    .geometric-overlay::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(249, 115, 22, 0.3) 15px, rgba(249, 115, 22, 0.3) 18px);
+    }
+
+    .geometric-overlay::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(-45deg, transparent, transparent 15px, rgba(249, 115, 22, 0.3) 15px, rgba(249, 115, 22, 0.3) 18px);
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(249, 115, 22, 0.5);
+      border-radius: 50%;
+      z-index: -1;
+      animation: float 10s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 0.5; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="geometric-overlay"></div>
+  <div class="container">
+    <img src="https://i.ibb.co/HDQXSww8/image.jpg" alt="Avatar" class="avatar">
+    <h1>Twiksyy</h1>
+    <p>лютый пастер, пастю 3.1 24/7</p>
+    <button class="discord-button" onclick="copyDiscord()">Discord: rvaner_android_3727</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const stars = [];
+    for (let i = 0; i < 200; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.3,
+        speedY: (Math.random() - 0.5) * 0.3,
+        hue: Math.random() * 360
+      });
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(star => {
+        star.x += star.speedX;
+        star.y += star.speedY;
+        if (star.x < 0 || star.x > canvas.width) star.speedX *= -1;
+        if (star.y < 0 || star.y > canvas.height) star.speedY *= -1;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${star.hue}, 70%, 80%)`;
+        ctx.fill();
+      });
+    }
+
+    function animate() {
+      drawStars();
+      requestAnimationFrame(animate);
+    }
+
+    // Функция копирования Discord-ника
+    function copyDiscord() {
+      navigator.clipboard.writeText('rvaner_android_3727')
+        .then(() => alert('Discord ник скопирован: rvaner_android_3727'))
+        .catch(err => console.error('Ошибка копирования: ', err));
+    }
+
+    // Добавление плавающих частиц
+    for (let i = 0; i < 20; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.animationDelay = `${Math.random() * 10}s`;
+      document.body.appendChild(particle);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
